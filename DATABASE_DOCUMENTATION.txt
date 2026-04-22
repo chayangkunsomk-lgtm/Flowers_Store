@@ -1,0 +1,89 @@
+# Flowers Store Database Documentation
+
+## Database Overview
+- Database Name: flowers_store.db
+- Type: SQLite (.db)
+- Purpose: Flower shop management system
+- Tables: 2 (Categories and Flowers)
+
+## TABLE 1: Categories (Secondary Table - Parent)
+
+Columns:
+1. category_id (INTEGER) - Primary Key, Auto-increment
+   Purpose: Unique identifier for each category
+   Example: 1, 2, 3, 4, 5
+
+2. category_name (TEXT) - Not Null, Unique
+   Purpose: Name of the flower category
+   Example: 'ดอกกุหลาบ', 'ดอกบาน', 'ดอกทิวลิป'
+
+3. description (TEXT) - Optional
+   Purpose: Detailed description of the category
+   Example: 'ดอกไม้รสที่มีหลายสี สวยงามโดดเด่น'
+
+4. created_date (TIMESTAMP) - Default: Current Timestamp
+   Purpose: Record creation date and time
+   Example: 2026-04-22 09:33:45
+
+Sample Data (5 records):
+ID | Name           | Description
+1  | ดอกกุหลาบ      | ดอกไม้รสที่มีหลายสี สวยงามโดดเด่น
+2  | ดอกบาน         | ดอกไม้ที่มีกลิ่นหอมสดชื่น
+3  | ดอกทิวลิป      | ดอกไม้นำเข้าจากยุโรป
+4  | ดอกบุษบา      | ดอกไม้ประเทศไทย
+5  | ดอกทานตะวัน   | ดอกไม้สีเหลืองสดใส
+
+## TABLE 2: Flowers (Primary Table - Child)
+
+Columns:
+1. flower_id (INTEGER) - Primary Key, Auto-increment
+   Purpose: Unique identifier for each flower
+   
+2. flower_name (TEXT) - Not Null
+   Purpose: Name of the flower product
+   Example: 'กุหลาบแดง Premium'
+   
+3. category_id (INTEGER) - Not Null, Foreign Key
+   Purpose: Reference to Categories table
+   Constraint: ON DELETE CASCADE
+   
+4. price (REAL) - Not Null
+   Purpose: Price in Thai Baht (with decimals)
+   Example: 150.00, 80.50
+   
+5. quantity_in_stock (INTEGER) - Not Null, Default: 0
+   Purpose: Number of items in stock
+   Example: 45, 60
+   
+6. color (TEXT) - Optional
+   Purpose: Flower color
+   Example: 'แดง', 'ชมพู', 'ม่วง'
+   
+7. description (TEXT) - Optional
+   Purpose: Additional details about the flower
+   Example: 'กุหลาบแดงนำเข้าจากดัตช์ สดใหม่'
+   
+8. created_date (TIMESTAMP) - Default: Current Timestamp
+   Purpose: Record creation date
+
+Sample Data (5 records):
+ID | Name              | Category       | Price | Stock | Color
+1  | กุหลาบแดง Premium  | ดอกกุหลาบ      | 150.00| 45    | แดง
+2  | ดอกบานสีชมพู      | ดอกบาน         | 80.00 | 60    | ชมพู
+3  | ทิวลิปสีม่วง       | ดอกทิวลิป      | 200.00| 25    | ม่วง
+4  | บุษบาเบญจ         | ดอกบุษบา      | 120.00| 30    | สีรุ้ง
+5  | ทานตะวันยักษ์     | ดอกทานตะวัน   | 100.00| 50    | เหลือง
+
+## Data Types Used
+
+INTEGER: Whole numbers (1, 45, 100)
+TEXT: Text/strings ('ดอกกุหลาบ', 'Premium')
+REAL: Decimal numbers (150.00, 80.50)
+TIMESTAMP: Date and time (2026-04-22 09:33:45)
+
+## Foreign Key Relationship
+
+Categories (1) ----< (Many) Flowers
+- One category can have many flowers
+- Foreign Key: category_id in Flowers references category_id in Categories
+- ON DELETE CASCADE: Deleting a category deletes all its flowers
